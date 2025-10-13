@@ -22,10 +22,10 @@ jobs:
       with:
         client-id: ${{ secrets.AZURE_CLIENT_ID }}
         tenant-id: ${{ secrets.AZURE_TENANT_ID }}       
-        subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+        # subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
         allow-no-subscriptions: true
  
-    - uses: azure/cli@v2
+    - uses: azure/cli@v1.0.0
       name: Create Resource Group
       with:
         inlineScript: |
@@ -33,13 +33,12 @@ jobs:
  
           az group create --name ${{ secrets.PRODRESOURCEGROUP }} --location ${{ secrets.LOCATION }} --tags LabInstance=${{ secrets.LABINSTANCEID }}
 
-          az deployment group create --resource-group ${{ secrets.DEVRESOURCEGROUP }} --name deployinfradev --template-file ARM-DevSecOps.json
-        azcliversion: 2.77.0
+        azcliversion: latest
  
-    # - uses: azure/cli@v2
-    #   with:
-    #     inlineScript: az deployment group create --resource-group ${{ secrets.DEVRESOURCEGROUP }} --name deployinfradev --template-file ARM-DevSecOps.json
-    #     azcliversion: latest
+    - uses: azure/cli@v1.0.0
+      with:
+        inlineScript: az deployment group create --resource-group ${{ secrets.DEVRESOURCEGROUP }} --name deployinfradev --template-file ARM-DevSecOps.json
+        azcliversion: latest
  
   DeployProdInfrastructure_Stage_DeployInfrastructure:
     name: Deploy Production Infrastructure
