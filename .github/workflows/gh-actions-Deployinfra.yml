@@ -32,12 +32,14 @@ jobs:
           az group create --name ${{ secrets.DEVRESOURCEGROUP }} --location ${{ secrets.LOCATION }} --tags LabInstance=${{ secrets.LABINSTANCEID }}
  
           az group create --name ${{ secrets.PRODRESOURCEGROUP }} --location ${{ secrets.LOCATION }} --tags LabInstance=${{ secrets.LABINSTANCEID }}
+
+          az deployment group create --resource-group ${{ secrets.DEVRESOURCEGROUP }} --name deployinfradev --template-file ARM-DevSecOps.json
         azcliversion: latest
  
-    - uses: azure/cli@v2
-      with:
-        inlineScript: az deployment group create --resource-group ${{ secrets.DEVRESOURCEGROUP }} --name deployinfradev --template-file ARM-DevSecOps.json
-        azcliversion: latest
+    # - uses: azure/cli@v2
+    #   with:
+    #     inlineScript: az deployment group create --resource-group ${{ secrets.DEVRESOURCEGROUP }} --name deployinfradev --template-file ARM-DevSecOps.json
+    #     azcliversion: latest
  
   DeployProdInfrastructure_Stage_DeployInfrastructure:
     name: Deploy Production Infrastructure
