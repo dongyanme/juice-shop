@@ -24,7 +24,7 @@ jobs:
         tenant-id: ${{ secrets.AZURE_TENANT_ID }}
         allow-no-subscriptions: true
  
-    - uses: azure/cli@v1.0.0
+    - uses: azure/cli@v2
       name: Create Resource Group
       with:
         inlineScript: |
@@ -33,7 +33,7 @@ jobs:
           az group create --name ${{ secrets.PRODRESOURCEGROUP }} --location ${{ secrets.LOCATION }} --tags LabInstance=${{ secrets.LABINSTANCEID }}
         azcliversion: latest
  
-    - uses: azure/cli@v1.0.0
+    - uses: azure/cli@v2
       with:
         inlineScript: az deployment group create --resource-group ${{ secrets.DEVRESOURCEGROUP }} --name deployinfradev --template-file ARM-DevSecOps.json
         azcliversion: latest
