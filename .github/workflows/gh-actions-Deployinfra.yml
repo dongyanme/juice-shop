@@ -44,8 +44,10 @@ jobs:
         allow-no-subscriptions: true
 
     - uses: azure/cli@v1.0.0
+      name: Create infra
       with:
-        inlineScript: az deployment group create --resource-group ${{ secrets.DEVRESOURCEGROUP }} --name deployinfradev --template-file ARM-DevSecOps.json
+        inlineScript: |
+          az deployment group create --resource-group ${{ secrets.DEVRESOURCEGROUP }} --name deployinfradev --template-file ARM-DevSecOps.json
         azcliversion: latest
  
   DeployProdInfrastructure_Stage_DeployInfrastructure:
