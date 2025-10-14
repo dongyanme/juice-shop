@@ -11,7 +11,7 @@
     "parameters": {
       "keyvaultName": {
         "type": "string",
-        "defaultValue": "[format('kvdevdy1b{0}', resourcegroup().tags.LabInstance)]"
+        "defaultValue": "[format('kvdevdy1{0}', resourcegroup().tags.LabInstance)]"
       },
       "webAppName": {
         "type": "string",
